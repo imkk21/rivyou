@@ -1,11 +1,3 @@
-"""
-URL routes for product endpoints.
-
-    GET  /api/products/search                → ProductSearchView
-    GET  /api/products/<id>                  → ProductDetailView
-    GET  /api/products/category/<category>   → ProductByCategoryView
-    POST /api/products/                      → ProductCreateView
-"""
 from django.urls import path
 from .views import (
     ProductSearchView,

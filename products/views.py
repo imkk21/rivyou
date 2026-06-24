@@ -1,7 +1,3 @@
-"""
-Product views: Search, Detail, Category listing, and Create.
-All endpoints are protected (require valid JWT) unless noted otherwise.
-"""
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -13,14 +9,7 @@ from .models import Product
 from .serializers import ProductSerializer, ProductCreateSerializer
 from .search import search_products
 
-
 class ProductSearchView(APIView):
-    """
-    GET /api/products/search?q=<query>&limit=20&category_filter=<cat>
-
-    Search products with three-tier relevance ranking.
-    Returns results ranked by: category match > tag match > name/description match.
-    """
     permission_classes = [IsAuthenticated]
 
     @extend_schema(
@@ -57,7 +46,6 @@ class ProductSearchView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        # Parse limit (default 20, max 100)
         try:
             limit = int(request.query_params.get('limit', 20))
             limit = max(1, min(limit, 100))
@@ -79,13 +67,7 @@ class ProductSearchView(APIView):
             'results': results,
         })
 
-
 class ProductDetailView(APIView):
-    """
-    GET /api/products/<id>
-
-    Get a single product by its ID.
-    """
     permission_classes = [IsAuthenticated]
 
     @extend_schema(description="Retrieve a single product by ID.")
@@ -101,14 +83,7 @@ class ProductDetailView(APIView):
         serializer = ProductSerializer(product)
         return Response(serializer.data)
 
-
 class ProductByCategoryView(APIView):
-    """
-    GET /api/products/category/<category>
-
-    List all products in a specific category.
-    Supports pagination via 'page' and 'page_size' query params.
-    """
     permission_classes = [IsAuthenticated]
 
     @extend_schema(
@@ -139,7 +114,6 @@ class ProductByCategoryView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        # Simple pagination
         try:
             page = max(1, int(request.query_params.get('page', 1)))
             page_size = max(1, min(int(request.query_params.get('page_size', 20)), 100))
@@ -161,13 +135,7 @@ class ProductByCategoryView(APIView):
             'results': serializer.data,
         })
 
-
 class ProductCreateView(APIView):
-    """
-    POST /api/products/
-
-    Create a new product. Admin-only endpoint.
-    """
     permission_classes = [IsAdminUser]
 
     @extend_schema(

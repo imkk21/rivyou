@@ -1,10 +1,3 @@
-"""
-URL routes for authentication endpoints.
-
-    POST /api/auth/register  → RegisterView
-    POST /api/auth/login     → LoginView
-    POST /api/auth/logout    → LogoutView
-"""
 from django.urls import path
 from .views import RegisterView, LoginView, LogoutView
 

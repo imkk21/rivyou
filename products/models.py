@@ -1,15 +1,6 @@
-"""
-Product model.
-
-Tags are stored as a JSONField (Python list) for efficient querying
-and cleaner data handling compared to comma-separated strings.
-"""
 from django.db import models
 
-
 class Product(models.Model):
-    """A product in the Rivyou catalog."""
-
     product_name = models.CharField(
         max_length=255,
         db_index=True,

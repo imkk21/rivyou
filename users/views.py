@@ -1,6 +1,3 @@
-"""
-Authentication views: Register, Login, Logout.
-"""
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -11,14 +8,7 @@ from drf_spectacular.utils import extend_schema
 
 from .serializers import RegisterSerializer, LoginSerializer
 
-
 class RegisterView(APIView):
-    """
-    POST /api/auth/register
-
-    Register a new user and return JWT tokens.
-    Public endpoint — no authentication required.
-    """
     permission_classes = [AllowAny]
 
     @extend_schema(
@@ -36,14 +26,7 @@ class RegisterView(APIView):
             )
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-
 class LoginView(APIView):
-    """
-    POST /api/auth/login
-
-    Authenticate user and return JWT tokens.
-    Public endpoint — no authentication required.
-    """
     permission_classes = [AllowAny]
 
     @extend_schema(
@@ -63,14 +46,7 @@ class LoginView(APIView):
             status=status.HTTP_401_UNAUTHORIZED,
         )
 
-
 class LogoutView(APIView):
-    """
-    POST /api/auth/logout
-
-    Logout by blacklisting the refresh token.
-    Protected endpoint — requires valid JWT.
-    """
     permission_classes = [IsAuthenticated]
 
     @extend_schema(

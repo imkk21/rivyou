@@ -1,17 +1,8 @@
-"""
-Django management command to load products from CSV into the database.
-
-Usage:
-    python manage.py load_products
-    python manage.py load_products --file path/to/custom.csv
-    python manage.py load_products --clear  (clears existing data first)
-"""
 import csv
 import os
 from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings
 from products.models import Product
-
 
 class Command(BaseCommand):
     help = 'Load products from products_data.csv into the database.'
@@ -35,7 +26,6 @@ class Command(BaseCommand):
         if not os.path.exists(csv_path):
             raise CommandError(f'CSV file not found: {csv_path}')
 
-        # Optionally clear existing data
         if options['clear']:
             count = Product.objects.count()
             Product.objects.all().delete()
@@ -51,7 +41,7 @@ class Command(BaseCommand):
 
             for row_num, row in enumerate(reader, start=2):
                 try:
-                    # Parse tags: split comma-separated string into a list
+
                     raw_tags = row.get('tags', '')
                     tags = [tag.strip() for tag in raw_tags.split(',') if tag.strip()]
 
@@ -70,11 +60,10 @@ class Command(BaseCommand):
                         self.style.ERROR(f'Row {row_num}: Skipped due to error: {e}')
                     )
 
-        # Bulk create for performance
         if products_to_create:
             Product.objects.bulk_create(
                 products_to_create,
-                ignore_conflicts=True,  # Skip duplicates if re-running
+                ignore_conflicts=True,
             )
 
         loaded = len(products_to_create)
@@ -83,7 +72,6 @@ class Command(BaseCommand):
             f'({skipped} skipped due to errors.)'
         ))
 
-        # Show summary
         from django.db.models import Count
         categories = Product.objects.values('category').annotate(
             count=Count('id')

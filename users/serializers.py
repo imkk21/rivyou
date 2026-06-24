@@ -1,17 +1,9 @@
-"""
-Serializers for user registration and login.
-"""
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
-
 class RegisterSerializer(serializers.Serializer):
-    """
-    Handles user registration.
-    Validates input, creates user, and returns JWT tokens.
-    """
     username = serializers.CharField(
         max_length=150,
         help_text="Unique username for the account."
@@ -44,7 +36,6 @@ class RegisterSerializer(serializers.Serializer):
         return user
 
     def to_representation(self, instance):
-        """Return user info + JWT token after registration."""
         refresh = RefreshToken.for_user(instance)
         return {
             'id': instance.id,
@@ -53,12 +44,7 @@ class RegisterSerializer(serializers.Serializer):
             'refresh': str(refresh),
         }
 
-
 class LoginSerializer(serializers.Serializer):
-    """
-    Handles user login.
-    Validates credentials and returns JWT tokens.
-    """
     username = serializers.CharField()
     password = serializers.CharField(write_only=True)
 
@@ -75,7 +61,6 @@ class LoginSerializer(serializers.Serializer):
         return data
 
     def to_representation(self, instance):
-        """Return JWT token + user info after login."""
         user = instance if isinstance(instance, User) else instance.get('user')
         refresh = RefreshToken.for_user(user)
         return {
