@@ -33,6 +33,7 @@ class Product(models.Model):
         indexes = [
             models.Index(fields=['category'], name='idx_product_category'),
             models.Index(fields=['product_name'], name='idx_product_name'),
+            models.Index(fields=['tags'], name='idx_product_tags'),
         ]
 
     def __str__(self):
